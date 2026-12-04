@@ -1,0 +1,27 @@
+{
+  "provider": "dropbox",
+  "synthetic_notice": "[SYNTHETIC] Research baseline dataset",
+  "events": [
+    {
+      "file_name": "Q4_Financial_Audit.xlsx",
+      "file_path": "/Backup/Finance/Q4_Financial_Audit.xlsx",
+      "operation": "synced",
+      "timestamp": "2026-11-15T09:00:45Z",
+      "file_size": 245760,
+      "content_hash": "a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0",
+      "user_email": "analyst.synthetic@example.org",
+      "device_id": "WIN-LAPTOP-01"
+    },
+    {
+      "file_name": "Merger_Memo.docx",
+      "file_path": "/Legal/Merger_Memo.docx",
+      "operation": "upload",
+      "timestamp": "2026-11-15T10:00:00Z",
+      "file_size": 98304,
+      "content_hash": "b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef11",
+      "user_email": "analyst.synthetic@example.org",
+      "device_id": "WIN-LAPTOP-01"
+    }
+  ]
+}
+[SIMULATED_POST_INGESTION_TAMPER]

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forensic Investigation Report - CASE-6BD2E4</title>
+<style>
+  body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #0b1220; color: #e2e8f0; margin: 0; padding: 32px; line-height: 1.55; }
+  .container { max-width: 1120px; margin: 0 auto; background: #111a2e; border: 1px solid #1e293b; border-radius: 12px; padding: 36px; }
+  h1, h2, h3 { color: #38bdf8; margin-top: 28px; }
+  h1 { margin-top: 0; font-size: 26px; border-bottom: 2px solid #0284c7; padding-bottom: 12px; }
+  h2 { font-size: 18px; border-left: 4px solid #06b6d4; padding-left: 10px; }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; background: #0f172a; padding: 16px; border-radius: 8px; border: 1px solid #1e293b; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .Verified, .VALID { background: #064e3b; color: #34d399; }
+  .Modified, .Missing, .INVALID_SIGNATURE, .MANIFEST_MODIFIED, .Critical, .High { background: #7f1d1d; color: #fca5a5; }
+  .Medium, .EVIDENCE_DRIFT { background: #78350f; color: #fcd34d; }
+  .Low, .Info, .Unverified { background: #1e3a8a; color: #93c5fd; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { border: 1px solid #1e293b; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #7dd3fc; }
+  .caveat { background: #172554; border-left: 4px solid #38bdf8; padding: 12px 14px; border-radius: 6px; margin: 12px 0; font-size: 13px; }
+  code { background: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 12px; color: #67e8f9; }
+  @media print { body { background: #fff; color: #111; } .container { background: #fff; border: none; } th { background: #f1f5f9; color: #0f172a; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Quantum-Secure Cross-Provider Cloud Forensic Report</h1>
+  <p><strong>Report ID:</strong> <code>RPT-CASE-6BD2E4-BC46F0</code> &nbsp;|&nbsp; <strong>Generated:</strong> 2026-12-04T14:21:39.879018+00:00</p>
+
+  <h2>1. Case Information &amp; Investigator Details</h2>
+  <div class="meta-grid">
+    <div><strong>Case ID:</strong> CASE-6BD2E4</div>
+    <div><strong>Case Title:</strong> E2E Tampered Investigation</div>
+    <div><strong>Status:</strong> Open</div>
+    <div><strong>Lead Investigator:</strong> Alice</div>
+    <div><strong>Organization:</strong> Lab</div>
+    <div><strong>Case Created:</strong> 2026-12-04T14:21:39.334724+00:00</div>
+    <div style="grid-column: span 2;"><strong>Case Description:</strong> Synthetic verification</div>
+    <div style="grid-column: span 2;"><strong>Investigator Notes:</strong> Automated E2E test</div>
+  </div>
+
+  <h2>2. Evidence Inventory &amp; Hash Verification Results</h2>
+  <div class="caveat">Forensic Integrity Notice: A SHA-256 hash verifies bit-level integrity AFTER evidence collection/ingestion into the vault. It does NOT prove that the evidence was genuine or unmodified prior to collection.</div>
+  <table>
+    <thead><tr><th>Evidence ID</th><th>Filename</th><th>Provider</th><th>Size (B)</th><th>Initial SHA-256</th><th>Status</th><th>Extraction</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><code>EV-2114EB01</code></td>
+        <td>cloud_blob_cache.bin</td>
+        <td>generic</td>
+        <td>41</td>
+        <td><code>74c95c3ac7296d0eab1d...</code></td>
+        <td><span class="badge Verified">Verified</span></td>
+        <td>unsupported_preserved</td>
+      </tr>
+    
+      <tr>
+        <td><code>EV-E4E312B2</code></td>
+        <td>dropbox_duplicate_log.csv</td>
+        <td>dropbox</td>
+        <td>484</td>
+        <td><code>0bb8bd0ad4e54f52df74...</code></td>
+        <td><span class="badge Verified">Verified</span></td>
+        <td>parsed</td>
+      </tr>
+    
+      <tr>
+        <td><code>EV-24829415</code></td>
+        <td>dropbox_filecache_export.json</td>
+        <td>dropbox</td>
+        <td>919</td>
+        <td><code>51e08e78be09580c2ce3...</code></td>
+        <td><span class="badge Verified">Verified</span></td>
+        <td>parsed</td>
+      </tr>
+    
+      <tr>
+        <td><code>EV-A1D57966</code></td>
+        <td>google_drive_metadata.db</td>
+        <td>google_drive</td>
+        <td>8192</td>
+        <td><code>7f1f290d12b2e10a67ac...</code></td>
+        <td><span class="badge Verified">Verified</span></td>
+        <td>parsed</td>
+      </tr>
+    
+      <tr>
+        <td><code>EV-3A6515A4</code></td>
+        <td>icloud_bird_server.db</td>
+        <td>icloud</td>
+        <td>8192</td>
+        <td><code>428092a1a263c87bac31...</code></td>
+        <td><span class="badge Verified">Verified</span></td>
+        <td>parsed</td>
+      </tr>
+    
+      <tr>
+        <td><code>EV-97081F6D</code></td>
+        <td>onedrive_odl_parsed.log</td>
+        <td>onedrive</td>
+        <td>836</td>
+        <td><code>f2c5015f78e960cc0d5d...</code></td>
+        <td><span class="badge Verified">Verified</span></td>
+        <td>parsed</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>3. Source Providers Summary</h2>
+  <ul>
+  
+    <li><strong>google_drive</strong>: 3 normalized artifact(s)</li>
+  
+    <li><strong>dropbox</strong>: 4 normalized artifact(s)</li>
+  
+    <li><strong>onedrive</strong>: 3 normalized artifact(s)</li>
+  
+    <li><strong>icloud</strong>: 2 normalized artifact(s)</li>
+  
+  </ul>
+
+  <h2>4. Normalized Artifacts (12)</h2>
+  <table>
+    <thead><tr><th>Artifact ID</th><th>Provider</th><th>Event</th><th>File Name</th><th>Timestamp (UTC)</th><th>Source</th><th>Hash</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><code>ART-E1EFB103EB</code></td>
+        <td>google_drive</td>
+        <td>upload</td>
+        <td>Q4_Financial_Audit.xlsx</td>
+        <td>2026-11-20T08:00:00+00:00</td>
+        <td>sqlite:drive_cloud_graph</td>
+        <td><code>a1b2c3d4e5f60718</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-D421248B3A</code></td>
+        <td>dropbox</td>
+        <td>synchronization</td>
+        <td>Q4_Financial_Audit.xlsx</td>
+        <td>2026-11-20T08:01:20+00:00</td>
+        <td>json_record_field</td>
+        <td><code>ffffffffffffffff</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-5C940CFF6D</code></td>
+        <td>google_drive</td>
+        <td>upload</td>
+        <td>Secret_Project_Keys.txt</td>
+        <td>2026-11-20T08:30:00+00:00</td>
+        <td>sqlite:drive_cloud_graph</td>
+        <td><code>d4e5f60718293a4b</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-488990B856</code></td>
+        <td>dropbox</td>
+        <td>deletion_indicator</td>
+        <td>Secret_Project_Keys.txt</td>
+        <td>2026-11-20T08:30:45+00:00</td>
+        <td>json_record_field</td>
+        <td><code>d4e5f60718293a4b</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-7A256541A0</code></td>
+        <td>dropbox</td>
+        <td>upload</td>
+        <td>Board_Minutes_2026.pdf</td>
+        <td>2026-11-20T09:10:00+00:00</td>
+        <td>csv_column</td>
+        <td><code>e5f60718293a4b5c</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-97676CDA52</code></td>
+        <td>dropbox</td>
+        <td>upload</td>
+        <td>Board_Minutes_2026.pdf</td>
+        <td>2026-11-20T09:10:00+00:00</td>
+        <td>csv_column</td>
+        <td><code>e5f60718293a4b5c</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-3E88737AD2</code></td>
+        <td>onedrive</td>
+        <td>synchronization</td>
+        <td>Merger_Memo.docx</td>
+        <td>2026-11-20T10:00:00+00:00</td>
+        <td>client_text_log</td>
+        <td><code>b2c3d4e5f6071829</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-A88C06A77A</code></td>
+        <td>icloud</td>
+        <td>synchronization</td>
+        <td>Merger_Memo.docx</td>
+        <td>2026-11-20T10:08:00+00:00</td>
+        <td>sqlite:icloud_clouddocs_events</td>
+        <td><code>b2c3d4e5f6071829</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-760CF20933</code></td>
+        <td>icloud</td>
+        <td>synchronization</td>
+        <td>Payroll_Summary.csv</td>
+        <td>2026-11-20T10:14:30+00:00</td>
+        <td>sqlite:icloud_clouddocs_events</td>
+        <td><code>f60718293a4b5c6d</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-81E72B727E</code></td>
+        <td>onedrive</td>
+        <td>metadata_change</td>
+        <td>Payroll_Summary.csv</td>
+        <td>2026-11-20T10:15:00+00:00</td>
+        <td>client_text_log</td>
+        <td><code>f60718293a4b5c6d</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-15774B099D</code></td>
+        <td>onedrive</td>
+        <td>unknown_event</td>
+        <td>R_and_D_Budget.xlsx</td>
+        <td>2026-11-20T10:25:00+00:00</td>
+        <td>client_text_log</td>
+        <td><code>N/A</code></td>
+      </tr>
+    
+      <tr>
+        <td><code>ART-4A11183B8D</code></td>
+        <td>google_drive</td>
+        <td>unknown_event</td>
+        <td>Acquisition_Draft.docx</td>
+        <td>2026-11-20T11:00:00+00:00</td>
+        <td>sqlite:drive_cloud_graph</td>
+        <td><code>1122334455667788</code></td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>5. Cross-Provider Correlated Events (5)</h2>
+  <table>
+    <thead><tr><th>Correlation ID</th><th>Artifact A</th><th>Artifact B</th><th>Relationship</th><th>Score</th><th>Matched Attributes</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><code>COR-F52B7FBD</code></td>
+        <td>ART-5C940CFF6D</td>
+        <td>ART-488990B856</td>
+        <td>Contradictory evidence</td>
+        <td>100.0 (High)</td>
+        <td>file_hash, file_name, file_size_exact, timestamp_proximity, file_path, account_id</td>
+      </tr>
+    
+      <tr>
+        <td><code>COR-F023491D</code></td>
+        <td>ART-3E88737AD2</td>
+        <td>ART-A88C06A77A</td>
+        <td>Matching artifact</td>
+        <td>99.0 (High)</td>
+        <td>file_hash, file_name, file_size_exact, timestamp_near, file_path, account_id, operation_type</td>
+      </tr>
+    
+      <tr>
+        <td><code>COR-AE1FF33A</code></td>
+        <td>ART-7A256541A0</td>
+        <td>ART-97676CDA52</td>
+        <td>Duplicate artifact</td>
+        <td>89.0 (High)</td>
+        <td>file_hash, file_name, timestamp_proximity, file_path, device_id, account_id, operation_type</td>
+      </tr>
+    
+      <tr>
+        <td><code>COR-CFC5F3F1</code></td>
+        <td>ART-760CF20933</td>
+        <td>ART-81E72B727E</td>
+        <td>Matching artifact</td>
+        <td>79.0 (Moderate)</td>
+        <td>file_hash, file_name, timestamp_proximity, file_path, account_id</td>
+      </tr>
+    
+      <tr>
+        <td><code>COR-284F9CD5</code></td>
+        <td>ART-E1EFB103EB</td>
+        <td>ART-D421248B3A</td>
+        <td>Contradictory evidence</td>
+        <td>10.0 (Very Low)</td>
+        <td>file_name, timestamp_proximity, file_path, device_id, account_id</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>6. Investigation Timeline (13 events)</h2>
+  <table>
+    <thead><tr><th>Timestamp</th><th>Provider</th><th>Event Type</th><th>Severity</th><th>File</th><th>Source / Uncertainty</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td>2026-11-20T08:00:00+00:00</td>
+        <td>google_drive</td>
+        <td>upload</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Q4_Financial_Audit.xlsx</td>
+        <td>sqlite:drive_cloud_graph (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T08:01:20+00:00</td>
+        <td>dropbox</td>
+        <td>synchronization</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Q4_Financial_Audit.xlsx</td>
+        <td>json_record_field (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T08:30:00+00:00</td>
+        <td>google_drive</td>
+        <td>upload</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Secret_Project_Keys.txt</td>
+        <td>sqlite:drive_cloud_graph (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T08:30:45+00:00</td>
+        <td>dropbox</td>
+        <td>deletion_indicator</td>
+        <td><span class="badge High">High</span></td>
+        <td>Secret_Project_Keys.txt</td>
+        <td>json_record_field (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T09:10:00+00:00</td>
+        <td>dropbox</td>
+        <td>upload</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Board_Minutes_2026.pdf</td>
+        <td>csv_column (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T09:10:00+00:00</td>
+        <td>dropbox</td>
+        <td>upload</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Board_Minutes_2026.pdf</td>
+        <td>csv_column (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T10:00:00+00:00</td>
+        <td>onedrive</td>
+        <td>synchronization</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Merger_Memo.docx</td>
+        <td>client_text_log (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T10:08:00+00:00</td>
+        <td>icloud</td>
+        <td>synchronization</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Merger_Memo.docx</td>
+        <td>sqlite:icloud_clouddocs_events (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T10:08:00+00:00</td>
+        <td>onedrive+icloud</td>
+        <td>timestamp_conflict</td>
+        <td><span class="badge High">High</span></td>
+        <td>Merger_Memo.docx</td>
+        <td>cross_provider_correlation (high (conflicting provider timestamps))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T10:14:30+00:00</td>
+        <td>icloud</td>
+        <td>synchronization</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Payroll_Summary.csv</td>
+        <td>sqlite:icloud_clouddocs_events (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T10:15:00+00:00</td>
+        <td>onedrive</td>
+        <td>metadata_change</td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td>Payroll_Summary.csv</td>
+        <td>client_text_log (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T10:25:00+00:00</td>
+        <td>onedrive</td>
+        <td>unknown_event</td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td>R_and_D_Budget.xlsx</td>
+        <td>client_text_log (low (explicit timezone))</td>
+      </tr>
+    
+      <tr>
+        <td>2026-11-20T11:00:00+00:00</td>
+        <td>google_drive</td>
+        <td>unknown_event</td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td>Acquisition_Draft.docx</td>
+        <td>sqlite:drive_cloud_graph (low (explicit timezone))</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>7. Tamper &amp; Inconsistency Findings (9)</h2>
+  <div class="caveat">Investigative Indicator Caveat: Detected anomalies, missing artifacts, or timestamp discrepancies are investigative indicators requiring corroboration—NOT conclusive proof of malicious tampering.</div>
+  <table>
+    <thead><tr><th>Finding ID</th><th>Severity</th><th>Rule</th><th>Affected Artifact</th><th>Reason</th><th>Confidence</th><th>Recommended Action</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><code>FND-EF64A136</code></td>
+        <td><span class="badge High">High</span></td>
+        <td><code>RULE_CONTRADICTORY_EVENTS</code></td>
+        <td>Secret_Project_Keys.txt</td>
+        <td>Contradictory active sync/upload (google_drive) and deletion (dropbox) within 120s.</td>
+        <td>74.0</td>
+        <td>Review device identifiers and sequence numbers for both client databases.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-28080A68</code></td>
+        <td><span class="badge High">High</span></td>
+        <td><code>RULE_CONTRADICTORY_EVENTS</code></td>
+        <td>Board_Minutes_2026.pdf</td>
+        <td>Contradictory duplicate records at identical timestamp/provider for 'Board_Minutes_2026.pdf'.</td>
+        <td>72.0</td>
+        <td>Inspect raw original_metadata for both records to determine whether one was injected or retried.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-D810B793</code></td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td><code>RULE_SYNC_INCONSISTENCY</code></td>
+        <td>R_and_D_Budget.xlsx</td>
+        <td>Inconsistent synchronization state reported for 'R_and_D_Budget.xlsx'.</td>
+        <td>66.0</td>
+        <td>Compare local cached copy hash with surviving cloud logs or other endpoint devices.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-2361A8AD</code></td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td><code>RULE_DELETION_INDICATOR</code></td>
+        <td>Secret_Project_Keys.txt (dropbox)</td>
+        <td>Possible deletion trace ('trashed') detected in dropbox evidence.</td>
+        <td>65.0</td>
+        <td>Check cloud trash/recycle bin retention artifacts and correlate across other synced providers.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-AAA2444A</code></td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td><code>RULE_METADATA_ANOMALY</code></td>
+        <td>Board_Minutes_2026.pdf</td>
+        <td>Unexpected metadata or file-size variation detected for 'Board_Minutes_2026.pdf' without corresponding modification event.</td>
+        <td>64.0</td>
+        <td>Inspect original_metadata JSON fields (permissions, owner, extended attributes) across records.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-B5BE1058</code></td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td><code>RULE_METADATA_ANOMALY</code></td>
+        <td>Q4_Financial_Audit.xlsx</td>
+        <td>Unexpected metadata or file-size variation detected for 'Q4_Financial_Audit.xlsx' without corresponding modification event.</td>
+        <td>64.0</td>
+        <td>Inspect original_metadata JSON fields (permissions, owner, extended attributes) across records.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-1D93206E</code></td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td><code>RULE_METADATA_ANOMALY</code></td>
+        <td>Payroll_Summary.csv</td>
+        <td>Unexpected metadata or file-size variation detected for 'Payroll_Summary.csv' without corresponding modification event.</td>
+        <td>64.0</td>
+        <td>Inspect original_metadata JSON fields (permissions, owner, extended attributes) across records.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-E31D7295</code></td>
+        <td><span class="badge High">High</span></td>
+        <td><code>RULE_HASH_MISMATCH</code></td>
+        <td>Q4_Financial_Audit.xlsx</td>
+        <td>Multiple conflicting content hashes detected across artifacts sharing filename 'Q4_Financial_Audit.xlsx'.</td>
+        <td>52.0</td>
+        <td>Inspect timeline sequence around hash transition and verify local file version history.</td>
+      </tr>
+    
+      <tr>
+        <td><code>FND-0D05A8F4</code></td>
+        <td><span class="badge Medium">Medium</span></td>
+        <td><code>RULE_TIMESTAMP_CONFLICT</code></td>
+        <td>Merger_Memo.docx (hash b2c3d4e5f6...)</td>
+        <td>Identical content hash shows 480s timestamp discrepancy between onedrive and icloud.</td>
+        <td>46.0</td>
+        <td>Correlate with OS NTFS/APFS timestamps ($STANDARD_INFORMATION vs $FILE_NAME) and NTP logs.</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>8. Confidence Score Explanations</h2>
+  <div class="caveat">Heuristic Rule-Based Confidence Score: Weights reflect domain-expert forensic heuristics rather than statistically calibrated probabilities derived from population baselines.</div>
+  
+    <p><strong>FND-EF64A136 (RULE_CONTRADICTORY_EVENTS) - Score: 74.0/100 (Moderate)</strong><br/>
+    Supporting: ART-5C940CFF6D vs ART-488990B856<br/>
+    Weakening/Uncertainties: Rapid user delete-after-upload or sync conflict resolution could explain close events.<br/>
+    Missing Info: Cloud server-side authoritative revision log.</p>
+  
+    <p><strong>FND-28080A68 (RULE_CONTRADICTORY_EVENTS) - Score: 72.0/100 (Moderate)</strong><br/>
+    Supporting: ART-7A256541A0 in dropbox_duplicate_log.csv; ART-97676CDA52 in dropbox_duplicate_log.csv<br/>
+    Weakening/Uncertainties: None<br/>
+    Missing Info: Sync daemon internal transaction IDs.</p>
+  
+    <p><strong>FND-D810B793 (RULE_SYNC_INCONSISTENCY) - Score: 66.0/100 (Moderate)</strong><br/>
+    Supporting: onedrive: sync_conflict at 2026-11-20T10:25:00+00:00<br/>
+    Weakening/Uncertainties: Transient offline network states frequently generate sync_conflict or pending records.<br/>
+    Missing Info: Local client connectivity status at timestamp.</p>
+  
+    <p><strong>FND-2361A8AD (RULE_DELETION_INDICATOR) - Score: 65.0/100 (Moderate)</strong><br/>
+    Supporting: Source: dropbox_filecache_export.json | Path: /Vault/Secret_Project_Keys.txt<br/>
+    Weakening/Uncertainties: User-initiated cleanup or automatic sync pruning also creates deletion indicators.<br/>
+    Missing Info: User intent / interactive session logs.</p>
+  
+    <p><strong>FND-AAA2444A (RULE_METADATA_ANOMALY) - Score: 64.0/100 (Moderate)</strong><br/>
+    Supporting: dropbox (ART-7A256541A0): size=88200, op=upload; dropbox (ART-97676CDA52): size=91450, op=upload<br/>
+    Weakening/Uncertainties: Provider-specific header/xattr encoding can alter reported size slightly.<br/>
+    Missing Info: Raw file content bytes to confirm payload change.</p>
+  
+    <p><strong>FND-B5BE1058 (RULE_METADATA_ANOMALY) - Score: 64.0/100 (Moderate)</strong><br/>
+    Supporting: dropbox (ART-D421248B3A): size=246100, op=synced; google_drive (ART-E1EFB103EB): size=245760, op=upload<br/>
+    Weakening/Uncertainties: Provider-specific header/xattr encoding can alter reported size slightly.<br/>
+    Missing Info: Raw file content bytes to confirm payload change.</p>
+  
+    <p><strong>FND-1D93206E (RULE_METADATA_ANOMALY) - Score: 64.0/100 (Moderate)</strong><br/>
+    Supporting: icloud (ART-760CF20933): size=41200, op=synced; onedrive (ART-81E72B727E): size=42100, op=metadata_change<br/>
+    Weakening/Uncertainties: Provider-specific header/xattr encoding can alter reported size slightly.<br/>
+    Missing Info: Raw file content bytes to confirm payload change.</p>
+  
+    <p><strong>FND-E31D7295 (RULE_HASH_MISMATCH) - Score: 52.0/100 (Low)</strong><br/>
+    Supporting: dropbox (ART-D421248B3A): hash=ffffffffffff... at 2026-11-20T08:01:20+00:00; google_drive (ART-E1EFB103EB): hash=a1b2c3d4e5f6... at 2026-11-20T08:00:00+00:00<br/>
+    Weakening/Uncertainties: Legitimate unlogged file edits between sync cycles can also produce distinct hashes.<br/>
+    Missing Info: Full version history / block-level diffs not present in local client artifacts.</p>
+  
+    <p><strong>FND-0D05A8F4 (RULE_TIMESTAMP_CONFLICT) - Score: 46.0/100 (Low)</strong><br/>
+    Supporting: Delta=480s (threshold=120s); Hash=b2c3d4e5f6071829...<br/>
+    Weakening/Uncertainties: Client clock skew, deferred offline sync, or timezone misinterpretation can cause timestamp divergence.<br/>
+    Missing Info: NTP synchronization logs for the host device at event time.</p>
+  
+
+  <h2>9. Post-Quantum (FIPS 204 ML-DSA) Signature Verification</h2>
+  <div class="caveat">Post-Quantum Protection Scope: FIPS 204 ML-DSA signatures protect the canonical evidence manifest against unauthorized post-signing modification and support offline authenticity verification of the signed forensic record. This does NOT make external cloud storage platforms themselves quantum-secure.</div>
+  
+    
+    <p><strong>Signature ID:</strong> <code>SIG-525822DB</code> | <strong>Algorithm:</strong> ML-DSA-65 |
+    <strong>Key ID:</strong> <code>PQC-ML_DSA_65-0BBB6272</code> |
+    <strong>Status:</strong> <span class="badge VALID">VALID</span><br/>
+    <strong>Signed At:</strong> 2026-12-04T14:21:39.758563+00:00 | <strong>Detail:</strong> ML-DSA-65 signature verified successfully against canonical manifest and live evidence (22.413ms).</p>
+  
+
+  <h2>10. Limitations &amp; Caveats</h2>
+  <ul>
+    <li>Forensic Integrity Notice: A SHA-256 hash verifies bit-level integrity AFTER evidence collection/ingestion into the vault. It does NOT prove that the evidence was genuine or unmodified prior to collection.</li>
+    <li>Investigative Indicator Caveat: Detected anomalies, missing artifacts, or timestamp discrepancies are investigative indicators requiring corroboration—NOT conclusive proof of malicious tampering.</li>
+    <li>Heuristic Rule-Based Confidence Score: Weights reflect domain-expert forensic heuristics rather than statistically calibrated probabilities derived from population baselines.</li>
+    <li>Post-Quantum Protection Scope: FIPS 204 ML-DSA signatures protect the canonical evidence manifest against unauthorized post-signing modification and support offline authenticity verification of the signed forensic record. This does NOT make external cloud storage platforms themselves quantum-secure.</li>
+  </ul>
+
+  <h2>11. Conclusion</h2>
+  <p>Case CASE-6BD2E4 analyzed 6 evidence file(s) (6 verified) yielding 12 normalized artifact(s), 5 cross-provider correlation(s), and 9 investigative indicator(s) (3 Critical/High). All findings should be reviewed alongside host OS artifacts and provider retention policies.</p>
+
+  <h2>12. Evidence Appendix</h2>
+  
+    <p><strong>EV-2114EB01 - cloud_blob_cache.bin</strong> (generic, bin)<br/>
+    Vault SHA-256: <code>74c95c3ac7296d0eab1d18d55b4e21278f6aaa0efc777b9939611fb45c16e250</code><br/>
+    Notes: Unsupported format '.bin' preserved intact in evidence vault. No cloud sync events extracted (generic metadata fallback only).</p>
+  
+    <p><strong>EV-E4E312B2 - dropbox_duplicate_log.csv</strong> (dropbox, csv)<br/>
+    Vault SHA-256: <code>0bb8bd0ad4e54f52df7434b96aae5e027d46b9d52cfcb124137caa10886ddc8a</code><br/>
+    Notes: Parsed 2 CSV artifact rows.</p>
+  
+    <p><strong>EV-24829415 - dropbox_filecache_export.json</strong> (dropbox, json)<br/>
+    Vault SHA-256: <code>51e08e78be09580c2ce32224289ec99fba24244ad28dd40c05a45c7116d4c96c</code><br/>
+    Notes: Parsed 2 JSON artifact records.</p>
+  
+    <p><strong>EV-A1D57966 - google_drive_metadata.db</strong> (google_drive, sqlite_db)<br/>
+    Vault SHA-256: <code>7f1f290d12b2e10a67ac514e6b5ed3c965ac71a25f598bf8d101654264e234f7</code><br/>
+    Notes: Parsed 3 records from SQLite table(s): drive_cloud_graph.</p>
+  
+    <p><strong>EV-3A6515A4 - icloud_bird_server.db</strong> (icloud, sqlite_db)<br/>
+    Vault SHA-256: <code>428092a1a263c87bac314999f19a7506512de448787ee78ad5ee939128094642</code><br/>
+    Notes: Parsed 2 records from SQLite table(s): icloud_clouddocs_events.</p>
+  
+    <p><strong>EV-97081F6D - onedrive_odl_parsed.log</strong> (onedrive, text_log)<br/>
+    Vault SHA-256: <code>f2c5015f78e960cc0d5dd0917d2ef2fbf606e2241dab7e1e79e666f7a6dec69b</code><br/>
+    Notes: Parsed 3 structured log events.</p>
+  
+</div>
+</body>
+</html>

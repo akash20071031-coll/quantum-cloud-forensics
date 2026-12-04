@@ -1,0 +1,26 @@
+{
+  "provider": "dropbox",
+  "synthetic_notice": "[SYNTHETIC] Tampered scenario dataset",
+  "events": [
+    {
+      "file_name": "Q4_Financial_Audit.xlsx",
+      "file_path": "/Backup/Finance/Q4_Financial_Audit.xlsx",
+      "operation": "synced",
+      "timestamp": "2026-11-20T08:01:20Z",
+      "file_size": 246100,
+      "content_hash": "ffffffffffffffffffffffffffffffff00000000000000001111111111111111",
+      "user_email": "suspect.synthetic@example.org",
+      "device_id": "WIN-LAPTOP-09"
+    },
+    {
+      "file_name": "Secret_Project_Keys.txt",
+      "file_path": "/Vault/Secret_Project_Keys.txt",
+      "operation": "trashed",
+      "timestamp": "2026-11-20T08:30:45Z",
+      "file_size": 4096,
+      "content_hash": "d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef3333333",
+      "user_email": "suspect.synthetic@example.org",
+      "device_id": "UNKNOWN-VM-77"
+    }
+  ]
+}

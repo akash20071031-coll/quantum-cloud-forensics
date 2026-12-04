@@ -1,0 +1,1 @@
+{"provider": "dropbox", "events": [{"file_name": "budget.xlsx", "file_path": "/Finance/budget.xlsx", "event_type": "upload", "timestamp": "2026-11-10T12:00:00Z", "file_size": 1024, "sha256": "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"}]}

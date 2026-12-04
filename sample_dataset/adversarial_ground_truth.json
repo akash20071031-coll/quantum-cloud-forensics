@@ -1,0 +1,112 @@
+{
+  "synthetic_notice": "[SYNTHETIC] Adversarial ground truth covering 6 attack/benign/collection categories and correlation baseline traps",
+  "tamper_scenarios": [
+    {
+      "scenario_id": "ADV-01",
+      "category": "timestamp_modification",
+      "file_name": "Contract_NDA.pdf",
+      "expected_positive": true,
+      "expected_classification": "possible_anti_forensic_manipulation",
+      "expected_rules": [
+        "RULE_TIMESTOMPING_INDICATOR"
+      ],
+      "description": "Dropbox modification timestamp backdated 900s prior to Google Drive upload for identical SHA-256."
+    },
+    {
+      "scenario_id": "ADV-02",
+      "category": "metadata_spoofing",
+      "file_name": "Vendor_Invoice.pdf",
+      "expected_positive": true,
+      "expected_classification": "possible_anti_forensic_manipulation",
+      "expected_rules": [
+        "RULE_METADATA_ANOMALY"
+      ],
+      "description": "Metadata_change event and diverging reported sizes (64000 vs 72150) while claiming identical SHA-256."
+    },
+    {
+      "scenario_id": "ADV-03",
+      "category": "deletion",
+      "file_name": "Audit_Working_Notes.txt",
+      "expected_positive": true,
+      "expected_classification": "possible_anti_forensic_manipulation",
+      "expected_rules": [
+        "RULE_DELETION_INDICATOR",
+        "RULE_CONTRADICTORY_EVENTS"
+      ],
+      "description": "Uploaded on Google Drive and trashed 40s later from UNKNOWN-VM-99 on Dropbox."
+    },
+    {
+      "scenario_id": "ADV-04",
+      "category": "duplicate_injection",
+      "file_name": "Treasury_Ledger.csv",
+      "expected_positive": true,
+      "expected_classification": "conflicting_evidence",
+      "expected_rules": [
+        "RULE_CONTRADICTORY_EVENTS"
+      ],
+      "description": "Injected duplicate records at identical timestamp with conflicting file sizes."
+    },
+    {
+      "scenario_id": "ADV-05",
+      "category": "benign_sync_delay",
+      "file_name": "Quarterly_Plan.pptx",
+      "expected_positive": false,
+      "expected_classification": "none",
+      "expected_rules": [],
+      "description": "Benign 95s cross-provider sync propagation delay with matching hash, size, device, and monotonic order (negative control)."
+    },
+    {
+      "scenario_id": "ADV-06",
+      "category": "incomplete_collection",
+      "file_name": "Client_Intake_Partial.docx",
+      "expected_positive": true,
+      "expected_classification": "missing_evidence",
+      "expected_rules": [
+        "RULE_MISSING_ARTIFACT"
+      ],
+      "description": "Partial client log missing content hash telemetry."
+    }
+  ],
+  "correlation_pairs": [
+    {
+      "pair_id": "CP-01",
+      "file_name": "Contract_NDA.pdf",
+      "provider_a": "google_drive",
+      "provider_b": "dropbox",
+      "expected_same_file_match": true,
+      "note": "Identical SHA-256 & size despite 900s backdated timestamp (naive baseline misses due to >300s window)."
+    },
+    {
+      "pair_id": "CP-02",
+      "file_name": "Quarterly_Plan.pptx",
+      "provider_a": "google_drive",
+      "provider_b": "onedrive",
+      "expected_same_file_match": true,
+      "note": "Benign 95s cross-provider sync with identical hash, size, device, and account."
+    },
+    {
+      "pair_id": "CP-03",
+      "file_name": "Vendor_Invoice.pdf",
+      "provider_a": "onedrive",
+      "provider_b": "icloud",
+      "expected_same_file_match": true,
+      "note": "Same content hash across OneDrive and iCloud despite metadata size discrepancy."
+    },
+    {
+      "pair_id": "CP-04",
+      "file_name": "Status_Report.pdf",
+      "provider_a": "google_drive",
+      "provider_b": "dropbox",
+      "expected_same_file_match": false,
+      "note": "Adversarial filename collision trap: same name & 70s window, but different hashes, sizes (102400 vs 28400), devices, and users."
+    },
+    {
+      "pair_id": "CP-05",
+      "file_name": "Audit_Working_Notes.txt",
+      "provider_a": "google_drive",
+      "provider_b": "dropbox",
+      "expected_same_file_match": true,
+      "note": "Same file hash across upload and deletion trace."
+    }
+  ]
+}

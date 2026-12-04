@@ -1,0 +1,36 @@
+{
+  "provider": "dropbox",
+  "synthetic_notice": "[SYNTHETIC] Adversarial test dataset",
+  "events": [
+    {
+      "file_name": "Contract_NDA.pdf",
+      "file_path": "/Legal/Contract_NDA.pdf",
+      "operation": "modified",
+      "timestamp": "2026-11-25T13:45:00Z",
+      "file_size": 120400,
+      "content_hash": "2233445566778899aabbccddeeff00112233445566778899aabbccddeeff0011",
+      "user_email": "exec.synthetic@example.org",
+      "device_id": "WIN-EXEC-01"
+    },
+    {
+      "file_name": "Audit_Working_Notes.txt",
+      "file_path": "/Audit/Audit_Working_Notes.txt",
+      "operation": "trashed",
+      "timestamp": "2026-11-25T15:00:40Z",
+      "file_size": 8192,
+      "content_hash": "445566778899aabbccddeeff00112233445566778899aabbccddeeff00112233",
+      "user_email": "exec.synthetic@example.org",
+      "device_id": "UNKNOWN-VM-99"
+    },
+    {
+      "file_name": "Status_Report.pdf",
+      "file_path": "/DeptB/Status_Report.pdf",
+      "operation": "upload",
+      "timestamp": "2026-11-25T17:01:10Z",
+      "file_size": 28400,
+      "content_hash": "8899aabbccddeeff00112233445566778899aabbccddeeff0011223344556677",
+      "user_email": "bob.synthetic@example.org",
+      "device_id": "MAC-DEV-08"
+    }
+  ]
+}

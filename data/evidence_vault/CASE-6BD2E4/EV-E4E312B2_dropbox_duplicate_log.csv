@@ -1,0 +1,3 @@
+file_name,file_path,event_type,timestamp,file_size,sha256,account_id,device_id
+Board_Minutes_2026.pdf,/Governance/Board_Minutes_2026.pdf,upload,2026-11-20T09:10:00Z,88200,e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef444444444,suspect.synthetic@example.org,WIN-LAPTOP-09
+Board_Minutes_2026.pdf,/Governance/Board_Minutes_2026.pdf,upload,2026-11-20T09:10:00Z,91450,e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef444444444,suspect.synthetic@example.org,WIN-LAPTOP-09

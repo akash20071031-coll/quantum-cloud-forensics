@@ -1,0 +1,3 @@
+# [SYNTHETIC] Adversarial OneDrive ODL Log
+2026-11-25T16:01:35Z [INFO] file_name="Quarterly_Plan.pptx" file_path="/OneDrive/Strategy/Quarterly_Plan.pptx" operation=synced file_size=180000 sha256=66778899aabbccddeeff00112233445566778899aabbccddeeff001122334455 account_id=exec.synthetic@example.org device_id=WIN-EXEC-01
+2026-11-25T16:20:00Z [WARN] file_name="Vendor_Invoice.pdf" file_path="/OneDrive/AP/Vendor_Invoice.pdf" operation=metadata_change file_size=64000 sha256=33445566778899aabbccddeeff00112233445566778899aabbccddeeff001122 account_id=exec.synthetic@example.org device_id=WIN-EXEC-01

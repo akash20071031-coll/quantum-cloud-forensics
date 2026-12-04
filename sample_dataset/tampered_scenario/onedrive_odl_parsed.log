@@ -1,0 +1,4 @@
+# [SYNTHETIC] Microsoft OneDrive Local Sync Client Log Export
+2026-11-20T10:00:00Z [INFO] file_name="Merger_Memo.docx" file_path="/OneDrive/Legal/Merger_Memo.docx" operation=synced file_size=98304 sha256=b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef11 account_id=suspect.synthetic@example.org device_id=WIN-LAPTOP-09
+2026-11-20T10:15:00Z [WARN] file_name="Payroll_Summary.csv" file_path="/OneDrive/HR/Payroll_Summary.csv" operation=metadata_change file_size=42100 sha256=f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef55555555555 account_id=suspect.synthetic@example.org device_id=WIN-LAPTOP-09
+2026-11-20T10:25:00Z [ERROR] file_name="R_and_D_Budget.xlsx" file_path="/OneDrive/Finance/R_and_D_Budget.xlsx" operation=sync_conflict file_size=185000 account_id=suspect.synthetic@example.org device_id=WIN-LAPTOP-09

@@ -1,0 +1,3 @@
+file_name,file_path,event_type,timestamp,file_size,sha256,account_id,device_id
+Treasury_Ledger.csv,/Finance/Treasury_Ledger.csv,upload,2026-11-25T15:30:00Z,51200,5566778899aabbccddeeff00112233445566778899aabbccddeeff0011223344,exec.synthetic@example.org,WIN-EXEC-01
+Treasury_Ledger.csv,/Finance/Treasury_Ledger.csv,upload,2026-11-25T15:30:00Z,54900,5566778899aabbccddeeff00112233445566778899aabbccddeeff0011223344,exec.synthetic@example.org,WIN-EXEC-01

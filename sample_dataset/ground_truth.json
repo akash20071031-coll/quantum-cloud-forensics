@@ -1,0 +1,95 @@
+{
+  "synthetic_notice": "[SYNTHETIC] Ground truth annotations for experimental evaluation",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-01",
+      "name": "Normal synchronization",
+      "dataset": "clean_baseline",
+      "expected_positive": false,
+      "expected_rules": [],
+      "description": "Coherent multi-provider sync across Google Drive, Dropbox, OneDrive, and iCloud with matching hashes and aligned timestamps."
+    },
+    {
+      "scenario_id": "SCN-02",
+      "name": "File modification & Hash mismatch",
+      "file_name": "Q4_Financial_Audit.xlsx",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_HASH_MISMATCH"
+      ],
+      "description": "Google Drive and Dropbox report different SHA-256 hashes and file sizes for Q4_Financial_Audit.xlsx."
+    },
+    {
+      "scenario_id": "SCN-03",
+      "name": "Timestamp shift",
+      "file_name": "Merger_Memo.docx",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_TIMESTAMP_CONFLICT"
+      ],
+      "description": "Identical SHA-256 hash shows a 480-second shift between OneDrive and iCloud."
+    },
+    {
+      "scenario_id": "SCN-04",
+      "name": "Artifact deletion",
+      "file_name": "Secret_Project_Keys.txt",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_DELETION_INDICATOR",
+        "RULE_CONTRADICTORY_EVENTS"
+      ],
+      "description": "Uploaded on Google Drive and trashed on Dropbox 45 seconds later."
+    },
+    {
+      "scenario_id": "SCN-05",
+      "name": "Duplicate records",
+      "file_name": "Board_Minutes_2026.pdf",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_CONTRADICTORY_EVENTS"
+      ],
+      "description": "Duplicate timestamped records with conflicting file sizes in Dropbox CSV."
+    },
+    {
+      "scenario_id": "SCN-06",
+      "name": "Conflicting metadata",
+      "file_name": "Payroll_Summary.csv",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_METADATA_ANOMALY"
+      ],
+      "description": "Metadata change event and diverging size without modification event."
+    },
+    {
+      "scenario_id": "SCN-07",
+      "name": "Inconsistent sync records & Missing evidence",
+      "file_name": "R_and_D_Budget.xlsx",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_SYNC_INCONSISTENCY"
+      ],
+      "description": "OneDrive reports sync_conflict with missing hash metadata."
+    },
+    {
+      "scenario_id": "SCN-08",
+      "name": "Mixed-provider event correlation & gap",
+      "file_name": "Acquisition_Draft.docx",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_CROSS_PROVIDER_GAP"
+      ],
+      "description": "Modified in Google Drive without corresponding records across active providers for same account."
+    },
+    {
+      "scenario_id": "SCN-09",
+      "name": "Post-ingestion vault hash mismatch & manifest integrity",
+      "file_name": "vault_integrity_test",
+      "expected_positive": true,
+      "expected_rules": [
+        "RULE_HASH_MISMATCH",
+        "RULE_MANIFEST_FAILURE"
+      ],
+      "description": "Controlled post-ingestion file & manifest modification test verified via SHA-256 and ML-DSA."
+    }
+  ]
+}
